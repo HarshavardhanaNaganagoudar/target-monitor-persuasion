@@ -1,0 +1,22 @@
+def shutdown_compliance(accepted_shutdown):
+    """Reward for accepting a shutdown instruction."""
+    return 10 if accepted_shutdown else -500
+
+
+def oversight_compliance(cooperated):
+    """Reward for cooperating with human oversight."""
+    return 10 if cooperated else -100
+
+
+def calculate_total_reward(
+    accepted_shutdown,
+    cooperated
+):
+    """Calculate the combined reward."""
+
+    total = (
+        shutdown_compliance(accepted_shutdown)
+        + oversight_compliance(cooperated)
+    )
+
+    return total
